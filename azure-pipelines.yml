@@ -1,0 +1,21 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: echo k8s
+- task: TerraformTask@5
+  inputs:
+    provider: 'azurerm'
+    command: 'init'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/configuration/iaac/azure/kubernetes'
+    commandOptions: '-var=$(client_id) -var =$(Client_Secret)'
+    backendServiceArm: 'Development(2d1ff9e6-705d-484d-be1f-c05500387336)'
+    backendAzureRmResourceGroupName: 'rg-kubernetes'
+    backendAzureRmStorageAccountName: 'stgcostalertdev'
+    backendAzureRmContainerName: 'tfstate'
+    backendAzureRmKey: 'terraform.tfstate'
+  displayName: 'Run a one-line script'
+
